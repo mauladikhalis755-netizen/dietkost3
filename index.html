@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#18794e"><meta name="description" content="KostDiet - jadwal makan seimbang dan pengelola budget anak kost.">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>KostDiet — Makan Sehat Anak Kost</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="logo">🥗</span><div><b>KostDiet</b><small>Sehat, hemat, teratur</small></div></div><button id="installBtn" class="btn light" hidden>＋ Pasang</button></header>
+<main>
+<section class="welcome"><div><p class="eyebrow">TEMAN MAKAN HARIANMU</p><h1>Makan enak, tetap teratur.</h1><p>Rencana makan seimbang dengan budget <b>Rp30.000/hari</b>.</p></div><div class="hero-emoji">🍱</div></section>
+<nav class="tabs" aria-label="Navigasi"><button class="tab active" data-tab="home">Hari ini</button><button class="tab" data-tab="week">Jadwal 7 hari</button><button class="tab" data-tab="budget">Budget</button><button class="tab" data-tab="shop">Belanja</button><button class="tab" data-tab="settings">Pengaturan</button></nav>
+<section id="home" class="panel active">
+  <div class="section-head"><div><p class="eyebrow">RINGKASAN HARI INI</p><h2 id="todayTitle">Hari ini</h2></div><span class="pill" id="todayDate"></span></div>
+  <div class="stats"><article class="stat"><span>Budget harian</span><strong>Rp30.000</strong></article><article class="stat"><span>Pengeluaran dicatat</span><strong id="todaySpent">Rp0</strong></article><article class="stat"><span>Air putih</span><strong id="waterCount">0 / 8 gelas</strong></article></div>
+  <div class="section-head"><h2>Menu hari ini</h2><span class="muted">Centang setelah makan</span></div><div id="todayMeals" class="meal-list"></div>
+  <div class="card water-card"><div><p class="eyebrow">HIDRASI</p><h3>Catatan minum air</h3><p class="muted">Target pengingat awal: 8 gelas, sesuaikan dengan kebutuhan dan aktivitasmu.</p></div><div class="water-controls"><button class="round" id="waterMinus" aria-label="Kurangi gelas">−</button><b id="waterNumber">0</b><button class="round" id="waterPlus" aria-label="Tambah gelas">＋</button></div></div>
+</section>
+<section id="week" class="panel">
+ <div class="section-head"><div><p class="eyebrow">RENCANA MAKAN</p><h2>Menu 7 hari</h2></div><span class="pill">± Rp30.000/hari</span></div>
+ <p class="muted">Porsi bisa disesuaikan dengan rasa lapar, aktivitas, dan kebutuhan tubuh. Tidak perlu melewatkan waktu makan.</p><div id="weekMeals"></div>
+</section>
+<section id="budget" class="panel">
+ <div class="section-head"><div><p class="eyebrow">KEUANGAN MAKAN</p><h2>Catatan budget</h2></div><span class="pill">Rp210.000 / minggu</span></div>
+ <div class="budget-summary"><span>Pengeluaran minggu ini</span><strong id="weekSpent">Rp0</strong><div class="progress"><i id="budgetProgress"></i></div><small id="budgetRemaining">Sisa budget: Rp210.000</small></div>
+ <form id="expenseForm" class="card form-grid"><label>Nama pengeluaran<input id="expenseName" required maxlength="50" placeholder="Contoh: sayur dan tempe"></label><label>Jumlah (Rp)<input id="expenseAmount" type="number" min="1" required placeholder="10000"></label><button class="btn primary" type="submit">＋ Catat pengeluaran</button></form>
+ <h3>Riwayat pengeluaran</h3><div id="expenseList" class="list"></div>
+</section>
+<section id="shop" class="panel">
+ <div class="section-head"><div><p class="eyebrow">PERSIAPAN MINGGUAN</p><h2>Daftar belanja</h2></div><span class="pill">Checklist</span></div>
+ <p class="muted">Harga perkiraan; sesuaikan jumlah dan harga di warung/pasar sekitar.</p><div id="shoppingList" class="shopping-list"></div><div class="shopping-total"><span>Estimasi total</span><strong id="shoppingTotal">Rp0</strong></div>
+</section>
+<section id="settings" class="panel">
+ <div class="section-head"><div><p class="eyebrow">SESUAIKAN APLIKASI</p><h2>Pengaturan</h2></div></div>
+ <div class="card setting"><div><h3>Pengingat waktu makan</h3><p class="muted">Notifikasi berjalan saat aplikasi terbuka. Izin notifikasi perlu diaktifkan.</p></div><button id="notifyBtn" class="btn primary">Aktifkan</button></div>
+ <div class="card setting"><div><h3>Jadwal pengingat</h3><p class="muted">Sarapan 07.00 · Makan siang 12.00 · Makan malam 19.00</p></div><span class="pill">WIB</span></div>
+ <div class="card setting"><div><h3>Pengingat minum</h3><p class="muted">Pengingat berkala setiap 2 jam saat aplikasi terbuka (08.00–20.00).</p></div><span class="pill">Opsional</span></div>
+ <div class="card"><h3>Data aplikasi</h3><p class="muted">Catatan disimpan di perangkat ini. Menghapus data browser dapat menghapus catatan.</p><button id="resetBtn" class="btn danger">Reset semua catatan</button></div>
+ <p class="footnote">KostDiet adalah alat bantu perencanaan, bukan pengganti saran tenaga kesehatan. Makanlah secara cukup dan bervariasi.</p>
+</section>
+</main><footer>Made for anak kost 🌱 · KostDiet</footer>
+<script src="app.js"></script>
+</body></html>
